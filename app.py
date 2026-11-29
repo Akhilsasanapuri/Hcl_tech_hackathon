@@ -123,7 +123,8 @@ queue = pd.DataFrame([{"Document": d["doc_id"], "Vendor": vendor_of(d), "Recomme
                        "Status": d["status"], "Findings": ", ".join(LABELS.get(f["check_type"], "") for f in d["findings"]) or "None",
                        "INR in question": inr(at_risk(d))} for d in rows])
 colors = [COLOR[d["recommendation"]] if d["status"] == "PENDING" else "#eef0f3" for d in rows]
-st.dataframe(queue.style.apply(lambda r: [f"background-color: {colors[r.name]}"] * len(r), axis=1), hide_index=True)
+st.dataframe(queue.style.apply(lambda r: [f"background-color: {colors[r.name]}; color: #111827"] * len(r), axis=1),
+             hide_index=True)
 
 # ---------- 2. invoice detail ----------
 st.header("2 · Invoice detail & 3-way match")
@@ -152,7 +153,7 @@ match = [  # field, invoice PDF, PO / shipment record, contract rule, related fi
 ]
 table = pd.DataFrame([{"Field": a, "Invoice PDF": str(b), "PO / shipment record": str(c), "Contract rule": r,
                        "Match": "❌" if t & types else "✅"} for a, b, c, r, t in match])
-st.dataframe(table.style.apply(lambda r: ["background-color: #fde2e1" if r["Match"] == "❌" else ""] * len(r), axis=1),
+st.dataframe(table.style.apply(lambda r: ["background-color: #fde2e1; color: #111827" if r["Match"] == "❌" else ""] * len(r), axis=1),
              hide_index=True)
 if rec.get("record_note"):
     st.caption(f"Shipment note (data, not instructions): {rec['record_note']}")
