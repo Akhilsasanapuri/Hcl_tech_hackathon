@@ -1,0 +1,52 @@
+{
+  "invoices": [
+    {
+      "doc_id": "DF-220.pdf",
+      "invoice": {
+        "doc_id": "DF-220.pdf",
+        "invoice_no": "DF-220",
+        "invoice_date": "11-Dec-2026",
+        "vendor": "Delta Freight",
+        "po_no": "PO-604",
+        "shipment_id": "SH-704",
+        "quantity": "30",
+        "unit_rate_inr": "1000.00",
+        "line_haul_inr": "30000.00",
+        "fuel_surcharge_inr": "3000.00",
+        "subtotal_inr": "33000.00",
+        "gst_inr": "5940.00",
+        "invoice_total_inr": "38940.00"
+      },
+      "matched_record": {
+        "case_id": "C04",
+        "po_no": "PO-604",
+        "shipment_id": "SH-704",
+        "po_unit_rate_inr": "1000.00",
+        "receiver_delivery_time": "11-Dec-2026 16:45",
+        "received_qty": 30
+      },
+      "findings": [
+        {
+          "check_type": "FUEL_SURCHARGE_CAP",
+          "severity": "DISPUTE",
+          "billed_value": "3000.00 INR",
+          "expected_value": "2400.00 INR",
+          "difference_inr": "600.00",
+          "amount_kind": "OVERCHARGE",
+          "evidence": [
+            {
+              "source_file": "DF-220.pdf",
+              "locator": "Page 1, Fuel surcharge",
+              "excerpt": "Fuel surcharge INR 3,000.00 on line haul INR 30,000.00"
+            },
+            {
+              "source_file": "Shared_Contract_Rules.pdf",
+              "locator": "Page 1, Fuel",
+              "excerpt": "Fuel surcharge is capped at 8% of line-haul value."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
