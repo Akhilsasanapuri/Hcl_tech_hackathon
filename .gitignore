@@ -1,0 +1,4 @@
+/invoices.db
+/invoices.db-*
+/.venv/
+__pycache__/
